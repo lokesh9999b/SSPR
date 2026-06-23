@@ -1,0 +1,52 @@
+<div class="min-h-screen bg-gray-100 flex items-center justify-center font-sans py-12">
+  <app-alerts [type]="alertType" [message]="alertMessage" />
+  <div class="bg-white px-8 py-10 shadow-xl rounded-xl w-full max-w-md mx-4">
+    <div class="text-center mb-10">
+      <h1 class="text-3xl font-bold text-gray-800">Register</h1>
+      <p class="text-gray-500">Create your account</p>
+    </div>
+    <form [formGroup]="registerForm" (ngSubmit)="onSubmit()" class="space-y-6">
+      <div>
+        <label for="userId" class="block text-sm font-medium text-gray-600 mb-1">User AD ID or Email</label>
+        <input type="email" id="userId" formControlName="userId"
+               class="w-full pr-3 py-2 border rounded-md focus:outline-none focus:ring-2 focus:ring-orange-500"
+               [ngClass]="{'border-red-500': registerForm.get('userId')?.touched && registerForm.get('userId')?.invalid}">
+        <div *ngIf="registerForm.get('userId')?.touched && registerForm.get('userId')?.invalid" class="text-red-500 text-xs mt-1">
+          <p *ngIf="registerForm.get('userId')?.errors?.['required']">User ID or Email is required.</p>
+          <p *ngIf="registerForm.get('userId')?.errors?.['email']">Please enter a valid email address.</p>
+        </div>
+      </div>
+      <div>
+        <label for="dob" class="block text-sm font-medium text-gray-600 mb-1">Date of Birth</label>
+        <input type="date" id="dob" formControlName="dob"
+               class="w-full pr-3 py-2 border rounded-md focus:outline-none focus:ring-2 focus:ring-orange-500"
+               [ngClass]="{'border-red-500': registerForm.get('dob')?.touched && registerForm.get('dob')?.invalid}">
+        <div *ngIf="registerForm.get('dob')?.touched && registerForm.get('dob')?.invalid" class="text-red-500 text-xs mt-1">
+          <p *ngIf="registerForm.get('dob')?.errors?.['required']">Date of Birth is required.</p>
+        </div>
+      </div>
+      <div>
+        <label for="password" class="block text-sm font-medium text-gray-600 mb-1">Password</label>
+        <input type="password" id="password" formControlName="password"
+               class="w-full pr-3 py-2 border rounded-md focus:outline-none focus:ring-2 focus:ring-orange-500"
+               [ngClass]="{'border-red-500': registerForm.get('password')?.touched && registerForm.get('password')?.invalid}">
+        <div *ngIf="registerForm.get('password')?.touched && registerForm.get('password')?.invalid" class="text-red-500 text-xs mt-1">
+          <p *ngIf="registerForm.get('password')?.errors?.['required']">Password is required.</p>
+        </div>
+      </div>
+      <div>
+        <label for="confirmPassword" class="block text-sm font-medium text-gray-600 mb-1">Confirm Password</label>
+        <input type="password" id="confirmPassword" formControlName="confirmPassword"
+               class="w-full pr-3 py-2 border rounded-md focus:outline-none focus:ring-2 focus:ring-orange-500"
+               [ngClass]="{'border-red-500': registerForm.get('confirmPassword')?.touched && registerForm.get('confirmPassword')?.invalid}">
+        <div *ngIf="registerForm.get('confirmPassword')?.touched && registerForm.get('confirmPassword')?.invalid" class="text-red-500 text-xs mt-1">
+          <p *ngIf="registerForm.get('confirmPassword')?.errors?.['required']">Confirm Password is required.</p>
+        </div>
+      </div>
+      <button type="submit"
+              class="w-full bg-orange-500 hover:bg-orange-600 text-white font-bold py-2 px-6 rounded-lg transition-transform transform hover:scale-105 duration-300 disabled:bg-gray-400 disabled:cursor-not-allowed">
+        Register
+      </button>
+    </form>
+  </div>
+</div>

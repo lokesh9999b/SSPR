@@ -1,0 +1,110 @@
+<div class="min-h-screen bg-gray-100 flex items-center justify-center font-sans py-12">
+
+    <div class="bg-white px-8 py-8 shadow-xl rounded-xl w-full max-w-3xl mx-4">
+        <div class="text-center mb-10">
+            <h1 class="text-3xl font-bold text-gray-800">Account Registration</h1>
+            <p class="text-gray-500">Please fill out the form to create your account</p>
+        </div>
+
+        <form #login="ngForm" (ngSubmit)="submit(login)" class="space-y-6">
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-x-8 gap-y-6">
+                <div class="form-group">
+                    <label for="FirstName" class="block text-sm font-medium text-gray-600 mb-1">First Name</label>
+                    <div class="relative">
+                        <div class="pointer-events-none absolute inset-y-0 left-0 flex items-center pl-3">
+                            <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 text-gray-400" viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M10 9a3 3 0 100-6 3 3 0 000 6zm-7 9a7 7 0 1114 0H3z" clip-rule="evenodd" /></svg>
+                        </div>
+                        <input type="text" id="FirstName" #name="ngModel" required minlength="2" maxlength="10" name="FirstName" class="w-full pl-10 pr-3 py-2 border rounded-md focus:outline-none focus:ring-2 focus:ring-orange-500" [ngClass]="{'border-red-500 focus:ring-red-500': name.touched && name.invalid, 'border-green-500 focus:ring-green-500': name.valid}" placeholder="your name" ngModel>
+                    </div>
+                    <div *ngIf="name.touched && name.invalid" class="text-red-500 text-xs mt-1">
+                        <p *ngIf="name.errors?.['required']">First Name is required.</p>
+                        <p *ngIf="name.errors?.['minlength']">Must be at least 2 characters.</p>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label for="LastName" class="block text-sm font-medium text-gray-600 mb-1">Last Name</label>
+                    <div class="relative">
+                        <div class="pointer-events-none absolute inset-y-0 left-0 flex items-center pl-3">
+                            <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 text-gray-400" viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M10 9a3 3 0 100-6 3 3 0 000 6zm-7 9a7 7 0 1114 0H3z" clip-rule="evenodd" /></svg>
+                        </div>
+                        <input type="text" id="LastName" name="LastName" #last="ngModel" required minlength="2" maxlength="10" class="w-full pl-10 pr-3 py-2 border rounded-md focus:outline-none focus:ring-2 focus:ring-orange-500" [ngClass]="{'border-red-500 focus:ring-red-500': last.touched && last.invalid, 'border-green-500 focus:ring-green-500': last.valid}" placeholder="Your Last Name" ngModel>
+                    </div>
+                    <div *ngIf="last.touched && last.invalid" class="text-red-500 text-xs mt-1">
+                        <p *ngIf="last.errors?.['required']">Last Name is required.</p>
+                        <p *ngIf="last.errors?.['minlength']">Must be at least 2 characters.</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-4 items-center gap-4">
+                <label for="EmailId" class="md:text-right text-sm font-medium text-gray-600">Email ID</label>
+                <div class="md:col-span-3">
+                    <div class="relative">
+                        <div class="pointer-events-none absolute inset-y-0 left-0 flex items-center pl-3">
+                            <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 text-gray-400" viewBox="0 0 20 20" fill="currentColor"><path d="M2.003 5.884L10 9.882l7.997-3.998A2 2 0 0016 4H4a2 2 0 00-1.997 1.884z" /><path d="M18 8.118l-8 4-8-4V14a2 2 0 002 2h12a2 2 0 002-2V8.118z" /></svg>
+                        </div>
+                        <input type="email" id="EmailId" name="EmailId" #email="ngModel" required pattern="^[a-zA-Z0-9._%+-]+@gmail\.com$" class="w-full pl-10 pr-3 py-2 border rounded-md focus:outline-none focus:ring-2 focus:ring-orange-500" [ngClass]="{'border-red-500 focus:ring-red-500': email.touched && email.invalid, 'border-green-500 focus:ring-green-500': email.valid}" placeholder="your.email@gmail.com" ngModel>
+                    </div>
+                    <div *ngIf="email.touched && email.invalid" class="text-red-500 text-xs mt-1">
+                        <p *ngIf="email.errors?.['required']">Email is required.</p>
+                        <p *ngIf="email.errors?.['pattern']">Must be a valid Gmail address.</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-4 items-start gap-4">
+                <label for="Password" class="md:text-right text-sm font-medium text-gray-600 md:pt-2">Password</label>
+                <div class="md:col-span-3">
+                    <div class="relative">
+                        <div class="pointer-events-none absolute inset-y-0 left-0 flex items-center pl-3">
+                            <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 text-gray-400" viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M18 8a6 6 0 01-7.743 5.743L4.257 19.58A2 2 0 112.42 17.743l7.46-7.46A6.002 6.002 0 0118 8zm-6-4a4 4 0 100 8 4 4 0 000-8z" clip-rule="evenodd" /></svg>
+                        </div>
+                        <input [type]="showPassword ? 'text' : 'password'" id="Password" name="Password" #password="ngModel" required minlength="6" pattern="^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[!@#$%^&*()_+\-=\[\]{};':&quot;\\|,.<>\/?])(?!.*0)[A-Za-z\d!@#$%^&*()_+\-=\[\]{};':&quot;\\|,.<>\/?]+$" class="w-full pl-10 pr-10 py-2 border rounded-md focus:outline-none focus:ring-2 focus:ring-orange-500" [ngClass]="{'border-red-500 focus:ring-red-500': password.touched && password.invalid, 'border-green-500 focus:ring-green-500': password.valid}" placeholder="••••••••" [(ngModel)]="passwordValue" (input)="onPasswordChange($event)">
+                        <button type="button" (click)="togglePasswordVisibility()" class="absolute inset-y-0 right-0 flex items-center pr-3 cursor-pointer">
+                           <svg *ngIf="!showPassword" xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 text-gray-400 hover:text-gray-600" viewBox="0 0 20 20" fill="currentColor"><path d="M10 12a2 2 0 100-4 2 2 0 000 4z" /><path fill-rule="evenodd" d="M.458 10C3.732 4.943 7.523 3 10 3s6.268 1.943 9.542 7c-3.274 5.057-7.064 7-9.542 7S3.732 15.057.458 10zM14 10a4 4 0 11-8 0 4 4 0 018 0z" clip-rule="evenodd" /></svg>
+                           <svg *ngIf="showPassword" xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 text-gray-400 hover:text-gray-600" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M13.875 18.825A10.05 10.05 0 0112 19c-4.478 0-8.268-2.943-9.543-7a9.97 9.97 0 011.563-3.029m5.858.908a3 3 0 114.243 4.243M9.878 9.878l4.242 4.242M9.88 9.88l-3.29-3.29m7.532 7.532l3.29 3.29M3 3l3.59 3.59m0 0A9.953 9.953 0 0112 5c4.478 0 8.268 2.943 9.543 7a9.97 9.97 0 01-1.563 3.029m-2.122-2.122A3 3 0 0012 15c-1.026 0-1.945-.516-2.481-1.275" /></svg>
+                        </button>
+                    </div>
+                    <div *ngIf="password.touched && passwordValue" class="text-xs mt-2 grid grid-cols-1 sm:grid-cols-2 gap-x-4">
+                        <p [class]="passwordValue.length >= 6 ? 'text-green-600' : 'text-red-600'">{{ passwordValue.length >= 6 ? '✓' : '✗' }} At least 6 characters</p>
+                        <p [class]="hasUppercase(passwordValue) ? 'text-green-600' : 'text-red-600'">{{ hasUppercase(passwordValue) ? '✓' : '✗' }} One uppercase letter</p>
+                        <p [class]="hasLowercase(passwordValue) ? 'text-green-600' : 'text-red-600'">{{ hasLowercase(passwordValue) ? '✓' : '✗' }} One lowercase letter</p>
+                        <p [class]="hasNumber(passwordValue) ? 'text-green-600' : 'text-red-600'">{{ hasNumber(passwordValue) ? '✓' : '✗' }} One number (not 0)</p>
+                        <p [class]="hasSpecialChar(passwordValue) ? 'text-green-600' : 'text-red-600'">{{ hasSpecialChar(passwordValue) ? '✓' : '✗' }} One special character</p>
+                        <p [class]="!hasZero(passwordValue) ? 'text-green-600' : 'text-red-600'">{{ !hasZero(passwordValue) ? '✓' : '✗' }} No zeros allowed</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-4 items-center gap-4">
+                <label for="ConfirmPassword" class="md:text-right text-sm font-medium text-gray-600">Confirm Password</label>
+                <div class="md:col-span-3">
+                    <div class="relative">
+                        <div class="pointer-events-none absolute inset-y-0 left-0 flex items-center pl-3">
+                             <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 text-gray-400" viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M18 8a6 6 0 01-7.743 5.743L4.257 19.58A2 2 0 112.42 17.743l7.46-7.46A6.002 6.002 0 0118 8zm-6-4a4 4 0 100 8 4 4 0 000-8z" clip-rule="evenodd" /></svg>
+                        </div>
+                        <input [type]="showConfirmPassword ? 'text' : 'password'" id="ConfirmPassword" name="ConfirmPassword" #confirmPassword="ngModel" required class="w-full pl-10 pr-10 py-2 border rounded-md focus:outline-none focus:ring-2 focus:ring-orange-500" [ngClass]="{'border-red-500 focus:ring-red-500': confirmPassword.touched && (!passwordsMatch() || confirmPassword.invalid), 'border-green-500 focus:ring-green-500': confirmPassword.touched && passwordsMatch() && confirmPassword.valid && password.valid}" placeholder="••••••••" [(ngModel)]="confirmPasswordValue" (input)="onConfirmPasswordChange($event)">
+                        <button type="button" (click)="toggleConfirmPasswordVisibility()" class="absolute inset-y-0 right-0 flex items-center pr-3 cursor-pointer">
+                            <svg *ngIf="!showConfirmPassword" xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 text-gray-400 hover:text-gray-600" viewBox="0 0 20 20" fill="currentColor"><path d="M10 12a2 2 0 100-4 2 2 0 000 4z" /><path fill-rule="evenodd" d="M.458 10C3.732 4.943 7.523 3 10 3s6.268 1.943 9.542 7c-3.274 5.057-7.064 7-9.542 7S3.732 15.057.458 10zM14 10a4 4 0 11-8 0 4 4 0 018 0z" clip-rule="evenodd" /></svg>
+                            <svg *ngIf="showConfirmPassword" xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 text-gray-400 hover:text-gray-600" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M13.875 18.825A10.05 10.05 0 0112 19c-4.478 0-8.268-2.943-9.543-7a9.97 9.97 0 011.563-3.029m5.858.908a3 3 0 114.243 4.243M9.878 9.878l4.242 4.242M9.88 9.88l-3.29-3.29m7.532 7.532l3.29 3.29M3 3l3.59 3.59m0 0A9.953 9.953 0 0112 5c4.478 0 8.268 2.943 9.543 7a9.97 9.97 0 01-1.563 3.029m-2.122-2.122A3 3 0 0012 15c-1.026 0-1.945-.516-2.481-1.275" /></svg>
+                        </button>
+                    </div>
+                    <div *ngIf="confirmPassword.touched && confirmPasswordValue" class="text-xs mt-1">
+                        <p *ngIf="!passwordsMatch()" class="text-red-500">✗ Passwords do not match.</p>
+                        <p *ngIf="passwordsMatch() && password.valid" class="text-green-500">✓ Passwords match.</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="pt-6">
+                <button type="submit" [disabled]="login.invalid || !passwordsMatch()" class="w-full bg-orange-500 hover:bg-orange-600 text-white font-bold py-3 px-6 rounded-lg transition-transform transform hover:scale-105 duration-300 disabled:bg-gray-400 disabled:cursor-not-allowed disabled:transform-none">
+                    Register My Account
+                </button>
+            </div>
+
+        </form>
+
+        <app-alerts [type]="alertType" [message]="alertMessage" />
+    </div>
+</div>

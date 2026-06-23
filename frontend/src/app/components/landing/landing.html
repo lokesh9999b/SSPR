@@ -1,0 +1,77 @@
+<!--
+  Landing Page Component for a password resetting application.
+  This component displays a main heading, a Lottie animation,
+  and two action buttons: Login and Register Account.
+  It uses Tailwind CSS for styling to ensure responsiveness and modern aesthetics.
+-->
+<div class="min-h-screen flex flex-col items-center justify-center bg-gray-100 p-4 font-sans">
+  <!-- Main container for the landing page content -->
+  <div class="bg-white p-8 rounded-2xl shadow-xl max-w-4xl w-full flex flex-col md:flex-row items-center justify-center space-y-8 md:space-y-0 md:space-x-12">
+
+    <!-- Left section: Text content and buttons -->
+    <div class="flex flex-col items-center md:items-start text-center md:text-left space-y-6 flex-1">
+      <!-- Application Heading -->
+      <h1 class="text-5xl font-extrabold text-gray-900 leading-tight">
+        Secure Password Management
+      </h1>
+      <!-- Subtitle/Tagline -->
+      <p class="text-lg text-gray-600 max-w-md">
+        Easily reset, manage, and secure your accounts with our intuitive platform.
+      </p>
+
+      <!-- Buttons for Login and Register Account -->
+      <div class="flex flex-col sm:flex-row space-y-4 sm:space-y-0 sm:space-x-4 mt-6">
+        <button
+          (click)="onRegisterClick()"
+          class="px-8 py-3 bg-blue-600 text-white font-semibold rounded-full shadow-lg hover:bg-blue-700 transition duration-300 ease-in-out transform hover:scale-105 focus:outline-none focus:ring-4 focus:ring-blue-300"
+        >
+          Register Account
+        </button>
+        <button
+          (click)="onLoginClick()"
+          class="px-8 py-3 bg-gray-200 text-gray-800 font-semibold rounded-full shadow-lg hover:bg-gray-300 transition duration-300 ease-in-out transform hover:scale-105 focus:outline-none focus:ring-4 focus:ring-gray-300"
+        >
+          Reset Password
+        </button>
+      </div>
+    </div>
+
+    <!-- Right section: Lottie Animation -->
+    <div class="flex-1 flex justify-center items-center">
+      <!--
+        The ng-lottie component is used here to display the Lottie animation.
+        [options] binds the lottieOptions object from the component's TypeScript.
+        (animationCreated) calls the animationCreated method when the animation is loaded.
+        The inline style sets a max-width and height for responsiveness,
+        and the Tailwind classes ensure it fits well within the layout.
+
+        FIX: Removed the explicit type cast 'as AnimationItem'.
+        The 'animationCreated' event from ngx-lottie is designed to emit an
+        'AnimationItem' directly. The TypeScript method 'animationCreated($event: AnimationItem)'
+        in the component should correctly handle the type. If the error persists,
+        it might indicate a deeper type resolution issue in your Angular setup.
+      -->
+      <ng-lottie
+  [options]="lottieOptions"
+  (animationCreated)="animationCreated($event)"
+  class="w-full max-w-sm h-auto"
+  style="max-height: 350px;"
+></ng-lottie>
+    </div>
+  </div>
+</div>  
+
+<!-- Tailwind CSS CDN for quick setup (for development/preview purposes) -->
+<!-- In a real Angular project, you would configure Tailwind properly in your project. -->
+<!-- <script src="https://cdn.tailwindcss.com"></script> -->
+<script>
+  tailwind.config = {
+    theme: {
+      extend: {
+        fontFamily: {
+          sans: ['Inter', 'sans-serif'],
+        },
+      }
+    }
+  }
+</script>

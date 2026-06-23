@@ -1,0 +1,67 @@
+<div class="min-h-screen bg-gray-100 flex items-center justify-center font-sans py-12">
+    <div *ngIf="mfaForm" class="w-full max-w-2xl mx-auto">
+        <form [formGroup]="mfaForm" class="space-y-8">
+
+            <div *ngIf="currentStep === 1" @fadeIn class="bg-white p-8 shadow-xl rounded-xl">
+                <div class="text-center mb-8">
+                    <h1 class="text-2xl font-bold text-gray-800">Choose Verification Method</h1>
+                    <p class="text-gray-500">How would you like to receive your one-time code?</p>
+                </div>
+                <div class="flex justify-center items-center space-x-4">
+                    <button type="button" (click)="selectOtpMethod('mobile')" class="flex-1 bg-blue-500 hover:bg-blue-600 text-white font-bold py-3 px-6 rounded-lg transition-transform transform hover:scale-105 duration-300">
+                        Verify via Mobile
+                    </button>
+                    <button type="button" (click)="selectOtpMethod('email')" class="flex-1 bg-teal-500 hover:bg-teal-600 text-white font-bold py-3 px-6 rounded-lg transition-transform transform hover:scale-105 duration-300">
+                        Verify via Email
+                    </button>
+                </div>
+            </div>
+
+
+            <div *ngIf="currentStep === 3" @fadeIn>
+                <div *ngIf="otpMethod === 'mobile'" class="bg-white p-8 shadow-xl rounded-xl">
+                    <div class="text-center mb-8">
+                        <h1 class="text-2xl font-bold text-gray-800">Mobile Verification</h1>
+                        <p class="text-gray-500">Enter the 6-digit code sent to {{ userMobile }}</p>
+                    </div>
+                    <div formGroupName="mobileOtp" class="flex justify-center space-x-2">
+                        <input #m1 type="text" maxlength="1" formControlName="digit1" class="otp-input" (keyup)="onOtpInput($event, m2, null)">
+                        <input #m2 type="text" maxlength="1" formControlName="digit2" class="otp-input" (keyup)="onOtpInput($event, m3, m1)">
+                        <input #m3 type="text" maxlength="1" formControlName="digit3" class="otp-input" (keyup)="onOtpInput($event, m4, m2)">
+                        <input #m4 type="text" maxlength="1" formControlName="digit4" class="otp-input" (keyup)="onOtpInput($event, m5, m3)">
+                        <input #m5 type="text" maxlength="1" formControlName="digit5" class="otp-input" (keyup)="onOtpInput($event, m6, m4)">
+                        <input #m6 type="text" maxlength="1" formControlName="digit6" class="otp-input" (keyup)="onOtpInput($event, null, m5)">
+                    </div>
+                    <div class="pt-8 text-right">
+                        <button type="button" (click)="submitMfa()" [disabled]="mfaForm.get('mobileOtp')?.invalid"
+                                class="w-full bg-green-500 hover:bg-green-600 text-white font-bold py-3 rounded-lg transition-transform transform hover:scale-105 duration-300 disabled:bg-gray-400 disabled:cursor-not-allowed">
+                            Finish & Verify Account
+                        </button>
+                    </div>
+                </div>
+
+                <div *ngIf="otpMethod === 'email'" class="bg-white p-8 shadow-xl rounded-xl">
+                    <div class="text-center mb-8">
+                        <h1 class="text-2xl font-bold text-gray-800">Email Verification</h1>
+                        <p class="text-gray-500">Enter the 6-digit code sent to {{ userEmail }}</p>
+                    </div>
+                    <div formGroupName="emailOtp" class="flex justify-center space-x-2">
+                        <input #e1 type="text" maxlength="1" formControlName="digit1" class="otp-input" (keyup)="onOtpInput($event, e2, null)">
+                        <input #e2 type="text" maxlength="1" formControlName="digit2" class="otp-input" (keyup)="onOtpInput($event, e3, e1)">
+                        <input #e3 type="text" maxlength="1" formControlName="digit3" class="otp-input" (keyup)="onOtpInput($event, e4, e2)">
+                        <input #e4 type="text" maxlength="1" formControlName="digit4" class="otp-input" (keyup)="onOtpInput($event, e5, e3)">
+                        <input #e5 type="text" maxlength="1" formControlName="digit5" class="otp-input" (keyup)="onOtpInput($event, e6, e4)">
+                        <input #e6 type="text" maxlength="1" formControlName="digit6" class="otp-input" (keyup)="onOtpInput($event, null, e5)">
+                    </div>
+                    <div class="pt-8 text-right">
+                        <button type="button" (click)="submitMfa()" [disabled]="mfaForm.get('emailOtp')?.invalid"
+                                class="w-full bg-green-500 hover:bg-green-600 text-white font-bold py-3 rounded-lg transition-transform transform hover:scale-105 duration-300 disabled:bg-gray-400 disabled:cursor-not-allowed">
+                            Finish & Verify Account
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+        </form>
+    </div>
+</div>

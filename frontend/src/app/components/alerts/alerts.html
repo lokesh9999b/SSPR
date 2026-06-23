@@ -1,0 +1,11 @@
+<div *ngIf="message" class="alert-modal-overlay">
+  <div class="alert-modal" [ngClass]="{
+    'success': type === 'success',
+    'error': type === 'error',
+    'info': type === 'info',
+    'warning': type === 'warning'
+  }">
+    <span class="font-semibold mr-2 capitalize">{{ type }}:</span>
+    <span>{{ message }}</span>
+  </div>
+</div>

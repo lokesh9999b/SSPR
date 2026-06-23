@@ -1,0 +1,50 @@
+/* Modal overlay */
+.alert-modal-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  background: rgba(0,0,0,0.4);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 9999;
+}
+
+/* Modal box */
+.alert-modal {
+  min-width: 300px;
+  max-width: 90vw;
+  padding: 2rem 1.5rem;
+  border-radius: 0.75rem;
+  box-shadow: 0 8px 32px rgba(0,0,0,0.2);
+  font-size: 1.1rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 500;
+}
+.alert-modal.success {
+  background: #d1fae5;
+  color: #065f46;
+  border: 2px solid #34d399;
+}
+.alert-modal.error {
+  background: #fee2e2;
+  color: #991b1b;
+  border: 2px solid #f87171;
+}
+.alert-modal.info {
+  background: #dbeafe;
+  color: #1e40af;
+  border: 2px solid #60a5fa;
+}
+.alert-modal.warning {
+  background: #fef3c7;
+  color: #92400e;
+  border: 2px solid #fbbf24;
+}
+.font-semibold { font-weight: 600; }
+.mr-2 { margin-right: 0.5rem; }
+.capitalize { text-transform: capitalize; }
